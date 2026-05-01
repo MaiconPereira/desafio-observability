@@ -1,0 +1,27 @@
+### Health check - Serviço A
+GET http://localhost:8080/health-check
+
+### Health check - Serviço B
+GET http://localhost:8081/health-check
+
+### Serviço A - sucesso
+POST http://localhost:8080/temperatures
+Content-Type: application/json
+
+{
+  "cep": "29902555"
+}
+
+### Serviço A - CEP inválido
+POST http://localhost:8080/temperatures
+Content-Type: application/json
+
+{
+  "cep": "123"
+}
+
+### Serviço B direto - sucesso
+GET http://localhost:8081/temperatures/29902555
+
+### Serviço B direto - CEP não encontrado
+GET http://localhost:8081/temperatures/99999999
